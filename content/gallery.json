@@ -111,6 +111,7 @@
     "images": [
       "black-hole.webp",
       "don-t-look-up.webp",
+      "saturn-lady.webp",
       "spine.webp"
     ]
   },
@@ -181,5 +182,20 @@
       "red-hat.webp"
     ],
     "cover": "cover.webp"
+  },
+  {
+    "id": "3dshka",
+    "title": "3Дшка",
+    "group": "Арты",
+    "images": [
+      "ayi86rek8pgncd9fcc3pz-kg0inpcq9q4nvmjpmll3fso4sz0sxvt9zyt6bq1mkztkknp3fnnr3kaotizvxpoyak.webp",
+      "bzzz3b1squoawwwgkmmxpxzwamwwcxvmletfkznsnsq-nx8qkt4fdgu8-cyhyavqbojfrnvwr5syg6kqgf72gmzy.webp",
+      "f-vknyyh5looxivcebdscb2ccs7366svu63f8tr96m-iof5lpglmirtwq9ychyky4n6klw.webp",
+      "jv-qs8-43bfurtawjjlwsmagaapwwcubn61acen9lh5vm9uxa-3u01-y6s9uw110an5gznqpcdp4g.webp",
+      "rq8srustuktakshb-j8uvdaxxc2ehr2sf037pgvhmt4nfrjkbb9vnecp9gzpjc1porihxdzh.webp",
+      "rxipu6qxehzn-1lx-lia1odpp3pihjx6dbejbgklv5vqmpo-mze4co8sgto76tliuy3a-dqckkt2cw.webp",
+      "ysxm4dktph5gijov9u8wjwx2xjdt2bsttfn36nh51fwvo4veeqwovtlg3lbskan9pamdior31rapi-ezhxzqh3bojcwyvg.webp",
+      "zkfmrlabnzxvjubbshdbosaapkj8xnhundgag-s7rvl0uul-mxgvipgtbgjbbnp6sevrff-rjkcv6a450xilkacnwsqzqw.webp"
+    ]
   }
 ]
