@@ -394,7 +394,10 @@ function videoGrid(g) {
   return [
     h('div', { class: g.autoplay ? 'videos videos--stickers' : 'videos' }, vids.map((v, i) => h('figure', { class: 'video' },
       players[i],
-      v.title && h('figcaption', { class: 'video__title' }, v.title)
+      (v.title || v.caption) && h('figcaption', { class: 'video__info' },
+        v.title && h('p', { class: 'video__title' }, v.title),
+        v.caption && h('p', { class: 'video__cap' }, v.caption)
+      )
     ))),
     more && h('p', { class: 'more' }, h('a', { class: 'btn', href: more, ...linkAttrs(more) }, g.moreLabel || 'Больше видео ✦')),
   ];

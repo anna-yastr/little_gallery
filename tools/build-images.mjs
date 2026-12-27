@@ -135,6 +135,66 @@ async function removeStale(dir, keep) {
   }
 }
 
+/* ---------- подписи.txt ---------- */
+
+const CAPTIONS = 'подписи.txt';
+const CAPTIONS_HELP = [
+  '# Описания к картинкам и видео из этой папки. Всё по желанию.',
+  '# Напиши текст после «=», сохрани файл и запусти «обновить-картинки».',
+  '# Можно в несколько строк. Чтобы убрать описание, сотри текст после «=».',
+];
+const CAPTION_LINE = /^\s*(.+?\.(?:png|jpe?g|webp|tiff?|mp4|webm))\s*=(.*)$/i;
+const warnings = [];
+
+/**
+ * Читает подписи.txt из папки с оригиналами и дописывает в него новые файлы.
+ * files — имена оригиналов, known — подписи, которые уже есть в JSON (для новых строк).
+ * Возвращает подписи в том же порядке, что и files.
+ */
+async function syncCaptions(srcDir, files, known) {
+  if (!files.length) return [];
+  const file = path.join(srcDir, CAPTIONS);
+  const key = (name) => name.normalize('NFC').toLowerCase();
+  const old = await fs.readFile(file, 'utf8').catch((e) => {
+    if (e.code === 'ENOENT') return '';
+    throw e;
+  });
+  if (/[\uFFFD\0]/.test(old)) { // не UTF-8: не портим файл, оставляем подписи как были
+    warnings.push(`${path.relative(ROOT, file)}: сохрани файл в кодировке UTF-8, подписи из него пока не взяты`);
+    return known;
+  }
+
+  const texts = new Map(); // файл → { name, lines }
+  let cur = null;
+  for (const line of old.replace(/^\uFEFF/, '').split(/\r?\n/)) {
+    const m = line.match(CAPTION_LINE);
+    if (m) texts.set(key(m[1]), cur = { name: m[1], lines: [m[2]] });
+    else if (cur) cur.lines.push(line); // продолжение описания
+  }
+  const textOf = (t) => t.lines.map((l) => l.trim()).join('\n').trim();
+
+  const result = files.map((f, i) => {
+    const t = texts.get(key(f));
+    texts.delete(key(f));
+    return t ? textOf(t) : (known[i] || '');
+  });
+  // текст удалённых и переименованных файлов не теряем — он остаётся внизу
+  const orphans = [...texts.values()].filter(textOf);
+
+  const row = (name, text) => `${name} = ${text}`.trimEnd();
+  const out = [...CAPTIONS_HELP, '', ...files.map((f, i) => row(f, result[i])), ...orphans.map((t) => row(t.name, textOf(t))), '']
+    .join('\n').replace(/\n/g, '\r\n');
+  if (out !== old) await fs.writeFile(file, out);
+  return result;
+}
+
+/** Ставит или убирает caption; запись без других полей остаётся просто именем файла. */
+function withCaption(entry, caption) {
+  const { caption: _, ...rest } = typeof entry === 'string' ? { src: entry } : entry;
+  if (caption) return { ...rest, caption };
+  return typeof entry === 'string' || Object.keys(rest).length === 1 ? rest.src : rest;
+}
+
 /* ---------- галерея ---------- */
 
 async function buildGallery() {
@@ -229,13 +289,15 @@ async function buildImageSet(cat, srcDir, files, isNew, indent) {
     delete cat.cover; // обложкой станет первая картинка
   }
 
+  const captions = await syncCaptions(srcDir, pages, names.map((n) => oldEntries.get(`${n}.webp`)?.caption || ''));
+
   cat.images = [];
   for (let i = 0; i < pages.length; i++) {
     const out = `${names[i]}.webp`;
     await convert(path.join(srcDir, pages[i]), path.join(outDir, out), full);
     await convert(path.join(srcDir, pages[i]), path.join(thumbDir, out), thumb);
     keep.add(out);
-    cat.images.push(oldEntries.get(out) || out); // подписи сохраняются
+    cat.images.push(withCaption(oldEntries.get(out) || out, captions[i]));
   }
 
   await removeStale(outDir, keep);
@@ -369,14 +431,17 @@ async function syncVideos(target, srcDir, base) {
   const imgs = await listImages(srcDir);
   const names = uniqueNames(vids, ['cover']);
   const old = new Map(list(target.videos).filter((v) => v && v.src).map((v) => [v.src, v]));
+  const outFiles = vids.map((v, i) => `${names[i]}${path.extname(v).toLowerCase()}`);
+  const captions = await syncCaptions(srcDir, vids, outFiles.map((f) => old.get(`${base}/${f}`)?.caption || ''));
   const keep = new Set();
   const videos = [];
   for (let i = 0; i < vids.length; i++) {
-    const file = `${names[i]}${path.extname(vids[i]).toLowerCase()}`;
+    const file = outFiles[i];
     const src = `${base}/${file}`;
     await copyIfNewer(path.join(srcDir, vids[i]), path.join(outDir, file));
     keep.add(file);
-    videos.push(old.get(src) || { src, title: path.parse(vids[i]).name });
+    const { caption: _, ...video } = old.get(src) || { src, title: path.parse(vids[i]).name };
+    videos.push(captions[i] ? { ...video, caption: captions[i] } : video);
   }
   let image = videos[0] ? videos[0].src : null;
   if (imgs.length) {
@@ -406,4 +471,5 @@ for (const [sub, label] of [['games', 'Игры'], ['links', 'Ссылки']]) {
 const common = await buildFlat('common');
 if (common.length) console.log(`Общие картинки:\n${common.join('\n')}\n`);
 
+if (warnings.length) console.log(`Внимание:\n${warnings.map((w) => `  ! ${w}`).join('\n')}\n`);
 console.log(`Готово ✦ сконвертировано: ${converted}, без изменений: ${skipped}, удалено старых: ${removed}\n`);
