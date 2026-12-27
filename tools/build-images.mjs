@@ -19,6 +19,8 @@ const FULL = 1200;   // длинная сторона картинки в гал
 const THUMB = 720;   // ширина превью в сетке галереи и на обложках
 const PREVIEW = 1000; // превью игр, ссылок и общие картинки
 const QUALITY = 85;  // качество WebP (0–100)
+const BACKGROUND = 1600; // текстура фона сайта (common/background.png)
+const BACKGROUND_QUALITY = 60;
 
 const IMG_EXT = new Set(['.png', '.jpg', '.jpeg', '.webp', '.tif', '.tiff']);
 const VIDEO_EXT = new Set(['.mp4', '.webm']);
@@ -74,14 +76,14 @@ function uniqueNames(files, reserved = []) {
 
 let converted = 0, skipped = 0, removed = 0;
 
-async function convert(src, dest, resize) {
+async function convert(src, dest, resize, quality = QUALITY) {
   const [s, d] = await Promise.all([stat(src), stat(dest)]);
   if (!FORCE && d && s && d.mtimeMs >= s.mtimeMs) { skipped++; return; }
   await fs.mkdir(path.dirname(dest), { recursive: true });
   await sharp(src)
     .rotate()
     .resize({ ...resize, withoutEnlargement: true })
-    .webp({ quality: QUALITY, effort: 5 })
+    .webp({ quality, alphaQuality: quality === QUALITY ? 100 : quality, effort: 5 })
     .toFile(dest);
   converted++;
 }
@@ -89,6 +91,7 @@ async function convert(src, dest, resize) {
 const full = { width: FULL, height: FULL, fit: 'inside' };
 const thumb = { width: THUMB };
 const preview = { width: PREVIEW, height: PREVIEW, fit: 'inside' };
+const background = { width: BACKGROUND, height: BACKGROUND, fit: 'inside' };
 
 async function copyIfNewer(src, dest) {
   const [s, d] = await Promise.all([stat(src), stat(dest)]);
@@ -268,7 +271,8 @@ async function buildFlat(sub) {
   const lines = [];
   for (let i = 0; i < files.length; i++) {
     const out = `assets/${sub}/${names[i]}.webp`;
-    await convert(path.join(srcDir, files[i]), path.join(ROOT, out), preview);
+    const isBg = sub === 'common' && names[i] === 'background';
+    await convert(path.join(srcDir, files[i]), path.join(ROOT, out), isBg ? background : preview, isBg ? BACKGROUND_QUALITY : QUALITY);
     lines.push(`  ${files[i]}  →  "${out}"`);
   }
   return lines;

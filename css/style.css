@@ -29,12 +29,9 @@
   --shadow-hover: inset 0 0 0 1px rgba(184, 171, 247, .35), 0 20px 40px -18px rgba(5, 5, 30, .9);
   --gutter: 16px;
 
-  /* бумажная текстура: 0 — выключить, 1 — максимально заметно */
-  --paper-texture: .35;
-  /* мелкое зерно бумаги */
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.5' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
-  /* крупные «облачные» неровности, как у акварельной бумаги */
-  --fibers: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='f' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008 .014' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  /* текстура фона (_originals/common/background.png), накладывается умножением */
+  --bg-texture: url("../assets/common/background.webp");
+  --bg-texture-opacity: 1; /* 0 — выключить, 1 — в полную силу */
 }
 
 @media (min-width: 720px) {
@@ -55,27 +52,32 @@ body {
   font: 400 16px/1.6 var(--font-body);
   color: var(--ink);
   background-color: var(--sky-top);
-  /* редкие звёзды поверх градиента неба */
-  background-image:
-    radial-gradient(1px 1px at 23px 41px, rgba(255, 255, 255, .55), transparent 70%),
-    radial-gradient(1px 1px at 157px 112px, rgba(255, 255, 255, .35), transparent 70%),
-    radial-gradient(1.5px 1.5px at 271px 223px, rgba(225, 218, 255, .5), transparent 70%),
-    radial-gradient(1px 1px at 88px 268px, rgba(255, 255, 255, .3), transparent 70%),
-    radial-gradient(1.5px 1.5px at 330px 36px, rgba(241, 220, 166, .45), transparent 70%),
-    linear-gradient(180deg, var(--sky-top), var(--sky-bottom));
-  background-size: 360px 300px, 360px 300px, 360px 300px, 360px 300px, 360px 300px, 100% 100%;
+  background-image: linear-gradient(180deg, var(--sky-top), var(--sky-bottom));
   background-attachment: fixed;
 }
 
-/* бумага поверх неба, но под всем содержимым */
+/* текстура поверх градиента, но под всем содержимым */
 body::before {
   content: '';
   position: fixed; inset: 0; z-index: -1;
   pointer-events: none;
-  background-image: var(--grain), var(--fibers);
-  background-size: 240px 240px, 600px 600px;
-  mix-blend-mode: soft-light;
-  opacity: var(--paper-texture);
+  background: var(--bg-texture) center / cover no-repeat;
+  mix-blend-mode: multiply;
+  opacity: var(--bg-texture-opacity);
+}
+
+/* мерцающие звёзды фона (создаются в js/app.js, картинка — _originals/common/star.png) */
+.sky { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.sky__star {
+  position: absolute;
+  background: url("../assets/common/star.webp") center / contain no-repeat;
+  transform: translate(-50%, -50%);
+  opacity: calc(var(--glow) * .6); /* если анимации отключены в системе */
+  animation: twinkle 8s ease-in-out infinite;
+}
+@keyframes twinkle {
+  0%, 12%, 88%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(.6); }
+  50% { opacity: var(--glow); transform: translate(-50%, -50%) scale(1); }
 }
 
 

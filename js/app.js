@@ -882,6 +882,37 @@ document.querySelector('[data-skip]').addEventListener('click', (e) => {
   app.focus();
 });
 
+/* ---------- мерцающие звёзды на фоне ---------- */
+
+const SKY_STARS = 12;        // сколько звёзд на экране
+const SKY_SIZE = [36, 130];  // размер картинки со свечением, px (сама звезда примерно втрое меньше)
+const SKY_TIME = [6, 12];    // длительность одного мерцания, секунды
+
+function renderSky() {
+  const rnd = (min, max) => min + Math.random() * (max - min);
+  // экран поделён на 12 клеток, у каждой звезды своя — так они не сбиваются в кучу
+  const place = (star, i) => {
+    const cols = window.innerWidth > window.innerHeight ? 4 : 3;
+    const rows = Math.ceil(SKY_STARS / cols);
+    const size = rnd(...SKY_SIZE);
+    star.style.left = `${((i % cols) + rnd(.1, .9)) / cols * 100}%`;
+    star.style.top = `${(Math.floor(i / cols) + rnd(.1, .9)) / rows * 100}%`;
+    star.style.width = star.style.height = `${size}px`;
+    star.style.setProperty('--glow', rnd(.55, 1).toFixed(2));
+  };
+  const stars = Array.from({ length: SKY_STARS }, (_, i) => {
+    const star = h('span', { class: 'sky__star' });
+    const time = rnd(...SKY_TIME);
+    star.style.animationDuration = `${time}s`;
+    star.style.animationDelay = `${-rnd(0, time)}s`; // мерцают вразнобой
+    star.addEventListener('animationiteration', () => place(star, i)); // погасла — переехала
+    place(star, i);
+    return star;
+  });
+  document.body.prepend(h('div', { class: 'sky', 'aria-hidden': 'true' }, stars));
+}
+
 window.addEventListener('hashchange', route);
+renderSky();
 renderChrome();
 route();
