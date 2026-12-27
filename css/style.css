@@ -53,16 +53,19 @@ body {
   color: var(--ink);
   background-color: var(--sky-top);
   background-image: linear-gradient(180deg, var(--sky-top), var(--sky-bottom));
-  background-attachment: fixed;
 }
 
-/* текстура поверх градиента, но под всем содержимым */
+/* градиент и текстура под всем содержимым. Умножение — через background-blend-mode:
+   фон смешивается один раз, а не на каждом кадре, пока мерцают звёзды */
 body::before {
   content: '';
   position: fixed; inset: 0; z-index: -1;
   pointer-events: none;
-  background: var(--bg-texture) center / cover no-repeat;
-  mix-blend-mode: multiply;
+  background:
+    var(--bg-texture) center / cover no-repeat,
+    linear-gradient(180deg, var(--sky-top), var(--sky-bottom));
+  background-blend-mode: multiply, normal;
+  will-change: transform; /* отдельный слой: не перерисовывается при скролле */
   opacity: var(--bg-texture-opacity);
 }
 
@@ -74,6 +77,7 @@ body::before {
   transform: translate(-50%, -50%);
   opacity: calc(var(--glow) * .6); /* если анимации отключены в системе */
   animation: twinkle 8s ease-in-out infinite;
+  will-change: transform, opacity;
 }
 @keyframes twinkle {
   0%, 12%, 88%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(.6); }
@@ -100,8 +104,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.
 /* ---------- шапка ---------- */
 .site-header {
   position: sticky; top: 0; z-index: 10;
-  background: color-mix(in srgb, var(--paper) 88%, transparent);
-  backdrop-filter: blur(8px);
+  background: color-mix(in srgb, var(--paper) 95%, transparent);
   border-bottom: 1px solid var(--line);
 }
 .site-header__inner {
