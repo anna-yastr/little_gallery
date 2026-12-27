@@ -19,6 +19,7 @@ const FULL = 1200;   // длинная сторона картинки в гал
 const THUMB = 720;   // ширина превью в сетке галереи и на обложках
 const PREVIEW = 1000; // превью игр, ссылок и общие картинки
 const QUALITY = 85;  // качество WebP (0–100)
+const ABOUT = 2000; // «Meet the artist» (common/Meet_the_artist.png): крупнее, там мелкий текст
 const BACKGROUND = 1600; // текстура фона сайта (common/background.png)
 const BACKGROUND_QUALITY = 60;
 
@@ -91,6 +92,7 @@ async function convert(src, dest, resize, quality = QUALITY) {
 const full = { width: FULL, height: FULL, fit: 'inside' };
 const thumb = { width: THUMB };
 const preview = { width: PREVIEW, height: PREVIEW, fit: 'inside' };
+const about = { width: ABOUT, height: ABOUT, fit: 'inside' };
 const background = { width: BACKGROUND, height: BACKGROUND, fit: 'inside' };
 
 async function copyIfNewer(src, dest) {
@@ -334,7 +336,8 @@ async function buildFlat(sub) {
   for (let i = 0; i < files.length; i++) {
     const out = `assets/${sub}/${names[i]}.webp`;
     const isBg = sub === 'common' && names[i] === 'background';
-    await convert(path.join(srcDir, files[i]), path.join(ROOT, out), isBg ? background : preview, isBg ? BACKGROUND_QUALITY : QUALITY);
+    const isAbout = sub === 'common' && names[i] === 'meet-the-artist';
+    await convert(path.join(srcDir, files[i]), path.join(ROOT, out), isBg ? background : isAbout ? about : preview, isBg ? BACKGROUND_QUALITY : QUALITY);
     lines.push(`  ${files[i]}  →  "${out}"`);
   }
   return lines;

@@ -5,6 +5,8 @@
   "avatar": "assets/common/avatar.webp",
   "channel": "https://t.me/ame_tanami",
   "channelLabel": "Канал в Telegram ✦",
+  "about": "assets/common/meet-the-artist.webp",
+  "aboutLabel": "Meet the artist ✦",
   "featuredTitle": "Сейчас интересно",
   "galleryView": "shelf",
   "homeView": "shelf",

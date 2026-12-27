@@ -284,7 +284,13 @@ async function viewHome() {
       s.hello && h('p', { class: 'hero__hello' }, s.hello),
       h('h1', { class: 'hero__title', tabindex: '-1' }, s.name || 'Ame Tanami'),
       s.greeting && h('p', { class: 'hero__lead' }, s.greeting),
-      channel && h('a', { class: 'btn', href: channel, ...linkAttrs(channel) }, s.channelLabel || 'В канал ✦')
+      (channel || s.about) && h('div', { class: 'hero__btns' },
+        channel && h('a', { class: 'btn', href: channel, ...linkAttrs(channel) }, s.channelLabel || 'В канал ✦'),
+        s.about && h('button', {
+          class: 'btn', type: 'button', 'aria-haspopup': 'dialog',
+          onclick: () => openLightbox([{ src: s.about, alt: `Meet the artist: ${s.name || 'Ame Tanami'}`, caption: '' }], 0),
+        }, s.aboutLabel || 'Обо мне ✦')
+      )
     )
   ));
 
