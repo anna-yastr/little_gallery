@@ -37,16 +37,46 @@
     "title": "Акварельное",
     "group": "Арты",
     "images": [
-      "aphoto-2026-06-18-18-14-20.webp",
-      "img-4079.webp",
-      "img-4110.webp",
-      "img-4151.webp",
-      "img-4665.webp",
-      "img-4671.webp",
-      "photo-2026-06-18-18-14-22.webp",
-      "photo-2026-06-18-18-14-27.webp",
-      "photo-2026-06-18-18-14-36.webp",
-      "photo-2026-06-18-18-14-44.webp"
+      {
+        "src": "aphoto-2026-06-18-18-14-20.webp",
+        "caption": "картинка для среды)"
+      },
+      {
+        "src": "img-4079.webp",
+        "caption": "Августа по роману Ирины Кварталовой \"Безымянные берега\""
+      },
+      {
+        "src": "img-4110.webp",
+        "caption": "Эта тыковка сейчас лежит у моей ЛОР врача)"
+      },
+      {
+        "src": "img-4151.webp",
+        "caption": "Этот скетчбук супер мелкий, 6 см сторона. Я не знаю, как я рисовала без лупы)"
+      },
+      {
+        "src": "img-4665.webp",
+        "caption": "Эстетика Bloodborne - мой источник вдохновения. Эта хтонь - моя любовь!"
+      },
+      {
+        "src": "img-4671.webp",
+        "caption": "\"Ван Хельсинг\" - это любовь, отмеченная в моем первом нике. И самое классное, что спустя много лет он до сих пор смотрится хорошо)"
+      },
+      {
+        "src": "photo-2026-06-18-18-14-22.webp",
+        "caption": "В некоторых частях интернета меня знают, как девушка с хачапури. У меня даже брелочки есть! Штук 30)"
+      },
+      {
+        "src": "photo-2026-06-18-18-14-27.webp",
+        "caption": "У меня обсессия на цитрусов: еда, запах - обожаю просто)"
+      },
+      {
+        "src": "photo-2026-06-18-18-14-36.webp",
+        "caption": "Нарисовала племяшку мужа и она спросила, будет ли она когда-то так же здорово рисовать) Возможно, когда-нибудь она станет классной художницей ^^"
+      },
+      {
+        "src": "photo-2026-06-18-18-14-44.webp",
+        "caption": "Я обычно старалась выставлять рисунки поприличнее, но в определенный момент решила, кривые скетчи тоже достойны быть увиденными. Есть в них особый шарм"
+      }
     ]
   },
   {
@@ -110,10 +140,22 @@
     "title": "Космические дивы",
     "parent": "avtorskie-serii",
     "images": [
-      "black-hole.webp",
-      "don-t-look-up.webp",
-      "saturn-lady.webp",
-      "spine.webp"
+      {
+        "src": "black-hole.webp",
+        "caption": "Мне нравится идея, что огромный необъятный космос и фигура человека близки по соотношению в пространстве. Не как биологическое существо, а как личность. Она тоже необъятна в своих координатах."
+      },
+      {
+        "src": "don-t-look-up.webp",
+        "caption": "Именно с этой работы началась вся серия, когда в один момент стадик превратился \"Эта леди обязана нести свет. Звезды\""
+      },
+      {
+        "src": "saturn-lady.webp",
+        "caption": "Для аутентичности здесь не должно быть лент, только леди вместо планеты и яркий пояс колец. Не наравне, а полноценная замена."
+      },
+      {
+        "src": "spine.webp",
+        "caption": "Эта работа немного выделяется на фоне остальных. Я вдохновлялась Гигером и Bloodborne и в голове крутилась идея о соединении в скелете хтони, звездном пути и как будто портале в ином мире."
+      }
     ]
   },
   {
@@ -121,13 +163,34 @@
     "title": "Концепты",
     "parent": "comic-witch-tea",
     "images": [
-      "3d-bg-test.webp",
-      "mia-nekromantka-kontsept-001.webp",
-      "comic-style-test-003.webp",
-      "concepts2.webp",
-      "mia-001.webp",
-      "mia-autumn.webp",
-      "mia-ref-list-001.webp"
+      {
+        "src": "3d-bg-test.webp",
+        "caption": "Я думала делать проработанные фоны в 3д, но это такая морока, что на тесте все и закончилось"
+      },
+      {
+        "src": "mia-nekromantka-kontsept-001.webp",
+        "caption": "Самые первые поисковые скетчи Мии - главной героини."
+      },
+      {
+        "src": "comic-style-test-003.webp",
+        "caption": "Попытки рисовать побыстрее, иначе комикс бы рисовался 3 года 1 страница."
+      },
+      {
+        "src": "concepts2.webp",
+        "caption": "Первые концепты четырех главных героев)"
+      },
+      {
+        "src": "mia-001.webp",
+        "caption": "Главный концепт модной Мии. Я придумала милаху, которую можно одевать во все, что душеньке угодно. Она и я как Зендея и Лоу Роуч."
+      },
+      {
+        "src": "mia-autumn.webp",
+        "caption": "Осенняя микро Мия. Скетчик."
+      },
+      {
+        "src": "mia-ref-list-001.webp",
+        "caption": "Первый реф лист Мии и ее фамильяров-черепов."
+      }
     ]
   },
   {
@@ -135,18 +198,54 @@
     "title": "Witchtober 2024-2025",
     "parent": "witches",
     "images": [
-      "1-ethereal-witch.webp",
-      "2-swarm-witch.webp",
-      "3-glass-witch.webp",
-      "4-rebel-witch.webp",
-      "5-abundance.webp",
-      "6-twist.webp",
-      "7-feather.webp",
-      "8-journey.webp",
-      "9-glamour.webp",
-      "10-comfort.webp",
-      "11-blade.webp",
-      "12-ancestor.webp"
+      {
+        "src": "1-ethereal-witch.webp",
+        "caption": "Ethereal witch"
+      },
+      {
+        "src": "2-swarm-witch.webp",
+        "caption": "Swarm witch"
+      },
+      {
+        "src": "3-glass-witch.webp",
+        "caption": "Glass witch"
+      },
+      {
+        "src": "4-rebel-witch.webp",
+        "caption": "Rebel witch"
+      },
+      {
+        "src": "5-abundance.webp",
+        "caption": "Abundance"
+      },
+      {
+        "src": "6-twist.webp",
+        "caption": "Twist"
+      },
+      {
+        "src": "7-feather.webp",
+        "caption": "Feather"
+      },
+      {
+        "src": "8-journey.webp",
+        "caption": "Journey"
+      },
+      {
+        "src": "9-glamour.webp",
+        "caption": "Glamour"
+      },
+      {
+        "src": "10-comfort.webp",
+        "caption": "Comfort"
+      },
+      {
+        "src": "11-blade.webp",
+        "caption": "Blade"
+      },
+      {
+        "src": "12-ancestor.webp",
+        "caption": "Ancestor"
+      }
     ]
   },
   {
@@ -154,22 +253,70 @@
     "title": "Witchtober 2026",
     "parent": "witches",
     "images": [
-      "witchtober-01.webp",
-      "witchtober-02.webp",
-      "witchtober-03.webp",
-      "witchtober-04.webp",
-      "witchtober-05.webp",
-      "witchtober-06.webp",
-      "witchtober-07.webp",
-      "witchtober-08.webp",
-      "witchtober-09.webp",
-      "witchtober-10.webp",
-      "witchtober-11.webp",
-      "witchtober-12.webp",
-      "witchtober-13.webp",
-      "witchtober-14.webp",
-      "witchtober-15.webp",
-      "witchtober-16.webp"
+      {
+        "src": "witchtober-01.webp",
+        "caption": "Зацени маникюр, глазастик!"
+      },
+      {
+        "src": "witchtober-02.webp",
+        "caption": "Ты погасила свечи? Загадала желание?"
+      },
+      {
+        "src": "witchtober-03.webp",
+        "caption": "по капле в яркий вихрь луч света вытекает —\nмой будущий подарок седому ноябрю.\nи кто-то изнутри тихонько наблюдает\nза тем, как я снаружи магию творю"
+      },
+      {
+        "src": "witchtober-04.webp",
+        "caption": "- С глаз долой и сердце вон\n- Заюш, ИЗ сердца.."
+      },
+      {
+        "src": "witchtober-05.webp",
+        "caption": "- На меня глаз свой не кладите, пожалуйста!\n- Хорошо, я в руках подержу..."
+      },
+      {
+        "src": "witchtober-06.webp",
+        "caption": "- Хочешь уже показываю фокус?"
+      },
+      {
+        "src": "witchtober-07.webp",
+        "caption": "- О леди, от вашей красоты я теряю голову!\n- Могу пришить"
+      },
+      {
+        "src": "witchtober-08.webp",
+        "caption": "- О богиня луны, даруй мне богатство!\n- Работать иди"
+      },
+      {
+        "src": "witchtober-09.webp",
+        "caption": "- Доктор, я чувствую пустоту внутри...\n- Барышня, так у вас тут буквально дыра"
+      },
+      {
+        "src": "witchtober-10.webp",
+        "caption": "- Я иду к тебе на встречу, я втащу тебе цветы!\n- Может, несу?\n- Не-а"
+      },
+      {
+        "src": "witchtober-11.webp",
+        "caption": "- Злые силы окружают нас!\n- Мне кажется, это плесень, коллега"
+      },
+      {
+        "src": "witchtober-12.webp",
+        "caption": "- Мне кажется, под тем листом кто-то есть...\n- А, ну, то есть глаза на листьях тебя вообще не смущают?"
+      },
+      {
+        "src": "witchtober-13.webp",
+        "caption": "- Тут такой туман, как будто ты неделю в горячей ванной сидела...\n- Не, тогда было больше пара"
+      },
+      {
+        "src": "witchtober-14.webp",
+        "caption": "- Мадам, какая у вас суперспособность?\n- У меня куча детей, и я умею смотреть матом"
+      },
+      {
+        "src": "witchtober-15.webp",
+        "caption": "Это платье шьётся не из шёлка,\nПлатью не помогут жгут и гвозди.\nЧтобы сшить как надо, втихомолку\nЯ с себя снимаю ночь и звёзды."
+      },
+      {
+        "src": "witchtober-16.webp",
+        "caption": "- Миледи, не смотрите на меня так томно, я стесняюся...\n- Ой, простите, я просто очки забыла"
+      }
     ]
   },
   {
