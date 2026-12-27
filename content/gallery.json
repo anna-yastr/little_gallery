@@ -11,12 +11,30 @@
     "title": "Рисую приколы",
     "group": "Арты",
     "images": [
-      "art-iz-shuflyadki.webp",
-      "komiks-stori-1.webp",
-      "moy-novyy-art-2.webp",
-      "nichego-ne-poluchilos.webp",
-      "cho-za-h-ya-narisovala.webp",
-      "my-last-brain-cell.webp"
+      {
+        "src": "art-iz-shuflyadki.webp",
+        "caption": "Мои аналоговые рисунки хранятся в шуфлядке ^^"
+      },
+      {
+        "src": "komiks-stori-1.webp",
+        "caption": "Я была права. Я начала разрабатывать комикс, но так и не начала рисовать) Не ставлю крест, потому что нарисовались парочка микрокомиксов)"
+      },
+      {
+        "src": "moy-novyy-art-2.webp",
+        "caption": "Я хочу такой костюм с ромбиками))"
+      },
+      {
+        "src": "nichego-ne-poluchilos.webp",
+        "caption": "Обожаю этот мем: с одной стороны крошечный кабздец, но в целом все привычно и нормально."
+      },
+      {
+        "src": "cho-za-h-ya-narisovala.webp",
+        "caption": "Это как раз было про один из мемов. Нарисовала мем про мем)"
+      },
+      {
+        "src": "my-last-brain-cell.webp",
+        "caption": "Типичная ситуация перед отпуском ==\""
+      }
     ]
   },
   {
@@ -24,12 +42,30 @@
     "title": "Фан-артусы",
     "group": "Арты",
     "images": [
-      "01-isa.webp",
-      "pryaduschaya.webp",
-      "allan-wayne.webp",
-      "evernight.webp",
-      "ksu.webp",
-      "nicolas.webp"
+      {
+        "src": "01-isa.webp",
+        "caption": "Иса из романа Вики Войцек \"Непокорные\". По реквесту, но отложила для будущего чтения. Тут дама со щупальцами!"
+      },
+      {
+        "src": "pryaduschaya.webp",
+        "caption": "Фан-арт по циклу \"Прядущая\" Натальи Способиной. Герои меня выбесили, но мне понравилось на 8/10)"
+      },
+      {
+        "src": "allan-wayne.webp",
+        "caption": "Аллан и Александр из «Загадочная история Аллана Уэйна». У них такая химия любопытная плюс концовка мое кровожадное сердечко порадовала)"
+      },
+      {
+        "src": "evernight.webp",
+        "caption": "Темень из Хонкай стар Рейл) Медузки!"
+      },
+      {
+        "src": "ksu.webp",
+        "caption": "Ксюха и ее волчара из \"Основы человечности для чайников\" Екатерины Шашковой. Я настолько люблю эту книгу что рисовала одного из героев в платье горничной)"
+      },
+      {
+        "src": "nicolas.webp",
+        "caption": "Николас из \"Чернила и кровь\" Мэй ^^"
+      }
     ]
   },
   {
@@ -324,10 +360,22 @@
     "title": "Еще ведьмочки!",
     "parent": "witches",
     "images": [
-      "vedmart-mao-mao-resized.webp",
-      "vedmart-riyna-004.webp",
-      "draw-this-again.webp",
-      "red-hat.webp"
+      {
+        "src": "vedmart-mao-mao-resized.webp",
+        "caption": "Мао Мао ведьмочка из \"Монолога фармацевта\")"
+      },
+      {
+        "src": "vedmart-riyna-004.webp",
+        "caption": "Моя персонажка Рийна, если бы была ведьмой"
+      },
+      {
+        "src": "draw-this-again.webp",
+        "caption": "Перерисовка ведьмочки из witchtober 2024"
+      },
+      {
+        "src": "red-hat.webp",
+        "caption": "Красная шапочка. Ведьмоверсия)"
+      }
     ],
     "cover": "cover.webp"
   },
