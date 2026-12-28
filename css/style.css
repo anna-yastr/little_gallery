@@ -505,6 +505,35 @@ a.shelf__label:hover { background: rgba(241, 220, 166, .22); }
   .lb__cap { padding-inline: 72px; }
 }
 
+/* ---------- проклятая кукла ---------- */
+/* на узком экране сидит на линии подвала, на широком — в углу, сбоку от содержимого */
+.doll { --doll: 112px; position: relative; z-index: 2; align-self: flex-end; width: var(--doll); margin: -36px 20px -6px; animation: doll-in .5s both; }
+.doll.is-left { align-self: flex-start; }
+@media (min-width: 1360px) {
+  .doll { --doll: clamp(118px, calc((100vw - 1064px) / 2 - 40px), 170px); position: fixed; right: 16px; bottom: 10px; margin: 0; }
+  .doll.is-left { right: auto; left: 16px; }
+}
+/* холст 1500×1500, видна только часть с куклой: 1050×1255 от точки 180, 175 */
+.doll__body { display: block; position: relative; width: 100%; aspect-ratio: 1050 / 1255; padding: 0; border: 0; background: none; overflow: hidden; cursor: pointer; border-radius: 12px; -webkit-tap-highlight-color: transparent; }
+.doll__layer { position: absolute; left: -17.14%; top: -13.94%; width: 142.86%; max-width: none; height: auto; pointer-events: none; user-select: none; }
+.doll__pupils { transition: translate .12s ease-out; transform-origin: 47.5% 44%; animation: doll-blink 6.5s infinite; }
+.doll__sly, .doll.is-sly .doll__calm { visibility: hidden; }
+.doll.is-sly .doll__sly { visibility: visible; }
+.doll__close { position: absolute; top: -10px; right: -12px; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: var(--card); color: var(--muted); font-size: 13px; line-height: 1; cursor: pointer; }
+.doll.is-left .doll__close { right: auto; left: -12px; }
+.doll__close:hover { color: var(--ink); }
+@media (hover: hover) {
+  .doll__close { opacity: 0; transition: opacity .2s; }
+  .doll:hover .doll__close, .doll__close:focus-visible { opacity: 1; }
+}
+.doll__bubble { position: absolute; top: 14%; right: calc(100% + 12px); width: max-content; max-width: min(210px, calc(100vw - var(--doll) - 60px)); margin: 0; padding: 10px 14px; border-radius: 16px 16px 4px 16px; background: var(--ink); color: var(--accent-ink); font-weight: 500; font-size: 15px; line-height: 1.35; opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; pointer-events: none; }
+.doll.is-left .doll__bubble { right: auto; left: calc(100% + 12px); border-radius: 16px 16px 16px 4px; }
+.doll.is-talking .doll__bubble { opacity: 1; visibility: visible; }
+.doll.is-leaving { opacity: 0; visibility: hidden; translate: 0 30px; transition: opacity .6s, translate .6s, visibility .6s; }
+.doll.is-leaving .doll__bubble { visibility: hidden; }
+@keyframes doll-in { from { opacity: 0; } }
+@keyframes doll-blink { 0%, 96%, 100% { transform: scaleY(1); } 98% { transform: scaleY(0); } }
+
 /* ---------- подвал ---------- */
 .site-footer { border-top: 1px solid var(--line); padding-block: 28px 36px; text-align: center; }
 .socials {

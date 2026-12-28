@@ -11,6 +11,7 @@ const FILES = {
   gallery: 'content/gallery.json',
   links: 'content/links.json',
   quiz: 'content/quiz.json',
+  doll: 'content/doll.json',
 };
 
 const SECTION_DEFAULTS = {
@@ -877,6 +878,7 @@ async function route() {
 
   if (token !== routeToken) return; // пока грузилось, пользователь ушёл на другую страницу
   app.replaceChildren(...[view].flat(Infinity).filter(Boolean));
+  dollMove(page);
 
   const name = (await load('site')).data?.name || 'Ame Tanami';
   const heading = app.querySelector('h1');
@@ -927,4 +929,4 @@ function renderSky() {
 window.addEventListener('hashchange', route);
 renderSky();
 renderChrome();
-route();
+route().then(renderDoll);
