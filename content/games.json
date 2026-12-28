@@ -1,5 +1,13 @@
 [
   {
+    "title": "Какая ты ведьма?",
+    "description": "7 простых вопросов, и узнаешь, кто ты из 28 ведьм витчтобера.",
+    "image": "assets/gallery/witches-witchtober-2024-2025/thumbs/7-feather.webp",
+    "url": "#quiz",
+    "tag": "Опросник",
+    "status": "new"
+  },
+  {
     "title": "Cats flood",
     "description": "Кликай на котиков, пока они не упали в воду. Игра на время, так что поспеши!",
     "image": "assets/games/cats-flood/cover.webp",

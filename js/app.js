@@ -10,6 +10,7 @@ const FILES = {
   games: 'content/games.json',
   gallery: 'content/gallery.json',
   links: 'content/links.json',
+  quiz: 'content/quiz.json',
 };
 
 const SECTION_DEFAULTS = {
@@ -371,6 +372,7 @@ function detail(it) {
 }
 
 function asEntry(key, it) {
+  if (String(it.url || '').startsWith('#')) return it; // страница этого же сайта (опросник) — открываем сразу
   if (!isGroup(it)) {
     if (!DETAIL_SECTIONS.includes(key) || !itemId(it)) return it;
     return { ...it, url: `#${key}/${encodeURIComponent(itemId(it))}` };
@@ -861,12 +863,13 @@ async function route() {
   });
 
   document.querySelectorAll('[data-route]').forEach((a) => {
-    if (a.dataset.route === (page || 'home')) a.setAttribute('aria-current', 'page');
+    if (a.dataset.route === (page === 'quiz' ? 'games' : page || 'home')) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   });
 
   let view;
   if (page === 'games') view = await viewList('games', sub);
+  else if (page === 'quiz') view = await viewQuiz(sub);
   else if (page === 'links') view = await viewList('links', sub);
   else if (page === 'gallery' && sub) view = await viewCategory(sub);
   else if (page === 'gallery') view = await viewGallery();
