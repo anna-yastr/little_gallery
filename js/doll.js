@@ -62,9 +62,7 @@ async function renderDoll() {
   body.addEventListener('click', () => {
     if (leaving) return;
     const here = dollLines(doll.lines.pages && doll.lines.pages[doll.page]);
-    const all = [...here, ...here, ...dollLines(doll.lines.phrases)].filter((t) => t !== doll.last);
-    doll.last = all[Math.floor(Math.random() * all.length)] || doll.last;
-    say(doll.last);
+    say(dollPick([...here, ...here, ...dollLines(doll.lines.phrases)])); // фразы раздела звучат чаще
     el.classList.add('is-sly');
     waitSmile();
     setTimeout(() => { if (!leaving) el.classList.remove('is-sly'); }, 4000);
@@ -74,14 +72,14 @@ async function renderDoll() {
     leaving = true;
     clearTimeout(smile);
     el.classList.add('is-sly');
-    say(data.bye || 'Ладно. Но я запомнила', 10);
+    say(dollPick(dollLines(data.bye)) || 'Ладно. Но я запомнила', 10);
     setTimeout(() => el.classList.add('is-leaving'), 2200);
     // ушла, а потом вернулась как ни в чём не бывало, и уже в другом углу
     setTimeout(() => {
       el.classList.remove('is-leaving');
       el.classList.toggle('is-left');
       leaving = false;
-      say(data.back || 'Помешала? Я старалась', 5);
+      say(dollPick(dollLines(data.back)) || 'Помешала? Я старалась', 5);
       waitSmile();
     }, 2900 + DOLL_BACK_AFTER * 1000);
   });
@@ -92,7 +90,16 @@ async function renderDoll() {
   waitSmile();
 }
 
-const dollLines = (x) => (Array.isArray(x) ? x.filter((t) => typeof t === 'string' && t.trim()) : []);
+/** Фразы из doll.json: можно и одну строкой, и несколько списком. */
+const dollLines = (x) => [x].flat().filter((t) => typeof t === 'string' && t.trim());
+
+/** Случайная фраза, по возможности не та, что звучала последней. */
+function dollPick(lines) {
+  const fresh = lines.filter((t) => t !== doll.last);
+  const from = fresh.length ? fresh : lines;
+  doll.last = from[Math.floor(Math.random() * from.length)] || '';
+  return doll.last;
+}
 
 /** Открылась другая страница: кукла уже в другом углу, будто так и было. */
 function dollMove(page) {
